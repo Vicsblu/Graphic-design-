@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Reset ─────────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { overflow-x: hidden; }
+img  { display: block; max-width: 100%; }
+a    { color: inherit; }
+button { font-family: inherit; }
+
+/* ── Keyframe animations ────────────────────────────────────────────────────── */
+@keyframes pulse {
+  0%, 100% { transform: scale(1) translateY(0); }
+  50%       { transform: scale(1.08) translateY(-18px); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(44px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes overlayIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cardPop {
+  from { opacity: 0; transform: scale(0.93); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes itemIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ── Utility classes ────────────────────────────────────────────────────────── */
+.animate-slideUp-1 { animation: slideUp 1s ease 0.10s both; }
+.animate-slideUp-2 { animation: slideUp 1s ease 0.25s both; }
+.animate-slideUp-3 { animation: slideUp 1s ease 0.40s both; }
+.animate-slideUp-4 { animation: slideUp 1s ease 0.55s both; }
+.animate-slideUp-5 { animation: slideUp 1s ease 0.70s both; }
+
+.animate-pulse-slow   { animation: pulse 6s ease-in-out infinite; }
+.animate-pulse-slower { animation: pulse 9s ease-in-out infinite reverse; }
+
+.animate-overlay { animation: overlayIn 0.38s cubic-bezier(0.22, 0.68, 0, 1) both; }
+.animate-item-in { animation: itemIn 0.32s ease both; }
+
+/* ── Category card hover ────────────────────────────────────────────────────── */
+.cat-card {
+  transition: transform 0.35s cubic-bezier(0.22, 0.68, 0, 1.2),
+              box-shadow 0.35s,
+              border-color 0.25s;
+}
+.cat-card:hover {
+  transform: translateY(-8px) scale(1.015) !important;
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.4) !important;
+}
+.cat-card:hover .cat-shine { opacity: 1 !important; }
+
+/* ── Skill pill hover ───────────────────────────────────────────────────────── */
+.skill-pill {
+  transition: all 0.2s;
+}
+.skill-pill:hover {
+  background: #E8C547 !important;
+  color: #0A0A0A !important;
+  border-color: #E8C547 !important;
+}
+
+/* ── Gallery card hover overlay ─────────────────────────────────────────────── */
+.gallery-card {
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.gallery-card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+.gallery-card:hover .gallery-overlay { opacity: 1 !important; }
+
+/* ── Hide desktop nav on mobile ─────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .desktop-nav { display: none !important; }
+}
